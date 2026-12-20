@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Assignment Triage</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <span class="brand">Study<span>Plan</span></span>
+            <span class="tag">LLM-powered assignment triage</span>
+        </div>
+    </header>
+    <main>
+        <section class="intro">
+            <p class="eyebrow">STUDENT PRODUCTIVITY</p>
+            <h1>Know what to study first.</h1>
+            <p>Turn your deadlines, workload and available study time into a practical plan.</p>
+        </section>
+        <div class="workspace">
+            <section class="panel">
+                <h2>1. Your assignments</h2>
+                <p class="muted">Include deadlines, estimated hours and marks or importance if you know them.</p>
+                <form id="planForm">
+                    <label for="assignments">Assignment list</label>
+                    <textarea id="assignments" rows="8" maxlength="4000" required placeholder="Data Structures assignment, due tomorrow, 2 hours, 10 marks&#10;Calculus quiz, due Friday, 3 hours&#10;AI lab report, due next Monday, 4 hours"></textarea>
+                    <div class="field-row">
+                        <div>
+                            <label for="hours">Hours available today</label>
+                            <input id="hours" type="number" min="0.5" max="24" step="0.5" value="3" required>
+                        </div>
+                        <div>
+                            <label for="today">Today's date</label>
+                            <input id="today" type="date" required>
+                        </div>
+                    </div>
+                    <label for="accessCode">Access code <span class="muted">(if required by host)</span></label>
+                    <input id="accessCode" type="password" maxlength="200" autocomplete="off" placeholder="Leave blank for local use">
+                    <button id="generateButton" type="submit">Generate study plan</button>
+                    <button id="exampleButton" class="secondary" type="button">Load example plan</button>
+                    <p class="privacy">Live generation sends your assignment text to the configured AI provider. Avoid private information.</p>
+                </form>
+            </section>
+            <section class="panel result-panel" aria-labelledby="resultHeading">
+                <div class="result-header">
+                    <h2 id="resultHeading">2. Your study plan</h2>
+                    <button id="copyButton" class="small secondary" type="button" disabled>Copy plan</button>
+                </div>
+                <p id="status" class="status" role="status" aria-live="polite">Add your assignments to get started.</p>
+                <div id="result" class="result" tabindex="0">Your priorities, time allocation and next steps will appear here.</div>
+                <p class="privacy">AI recommendations are suggestions. Check deadlines and time estimates yourself.</p>
+            </section>
+        </div>
+    </main>
+    <footer>Student Assignment Triage &middot; HTML, CSS, JavaScript &amp; LLM API</footer>
+</body>
+</html>

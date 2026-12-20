@@ -1,0 +1,11 @@
+{
+  "name": "llm-student-assignment-triage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An LLM-powered study planner for students.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22.16.0 <25" }
+}
